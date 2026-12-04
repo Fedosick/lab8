@@ -1,0 +1,36 @@
+interface StringOperation {
+    String apply(String str);
+}
+
+class StringProcessor {
+    public String processString(String str, StringOperation operation) {
+        return operation.apply(str);
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+        StringProcessor processor = new StringProcessor();
+
+        String str = " Hello, World! ";
+
+        StringOperation upper = s -> s.toUpperCase();
+        StringOperation lower = s -> s.toLowerCase();
+        StringOperation trim = s -> s.trim();
+        StringOperation reverse = s -> new StringBuilder(s).reverse().toString();
+
+        System.out.println("Исходная строка: [" + str + "]");
+
+        System.out.println("Верхний регистр: " +
+                processor.processString(str, upper));
+
+        System.out.println("Нижний регистр: " +
+                processor.processString(str, lower));
+
+        System.out.println("Удаление пробелов: " +
+                processor.processString(str, trim));
+
+        System.out.println("Обратная строка: " +
+                processor.processString(str, reverse));
+    }
+}
